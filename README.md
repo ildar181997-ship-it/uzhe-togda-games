@@ -5,3 +5,7 @@
 - Главная витрина: `/`
 - **Посади «Буран»** (1988): `/buran/` (deep-link `?startapp=buran`)
 - **Луноход-1 · Пульт** (1970): `/lunokhod/` (deep-link `?startapp=lunokhod`)
+- **Пять бит** (1948): `/bits/` (deep-link `?startapp=bits`)
+- **Звонок в дороге** (1947): `/cellular/` (deep-link `?startapp=cellular`)
+- **Зачем телевизору вода?** (1949): `/kvn-49/` (deep-link `?startapp=kvn-49`)
+- **Десять огней** (1940): `/nimatron/` (deep-link `?startapp=nimatron`)

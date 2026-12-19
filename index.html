@@ -11,7 +11,7 @@
 <script>
 // Instant deep-link routing for Telegram startapp (?tgWebAppStartParam=buran) or ?game=buran
 (function(){
-  var ROUTES = {"buran":"./buran/","lunokhod":"./lunokhod/"};
+  var ROUTES = {"buran":"./buran/","lunokhod":"./lunokhod/","bits":"./bits/","cellular":"./cellular/","kvn-49":"./kvn-49/","nimatron":"./nimatron/"};
   try {
     var tg = window.Telegram && window.Telegram.WebApp;
     var p = new URLSearchParams(window.location.search);
@@ -20,7 +20,7 @@
       || p.get('startapp')
       || p.get('game')
       || (window.location.hash || '').replace(/^#/, '');
-    if (start && ROUTES[start]) {
+    if (!p.has('catalog') && start && Object.prototype.hasOwnProperty.call(ROUTES,start)) {
       window.location.replace(ROUTES[start]);
       return;
     }
@@ -61,7 +61,7 @@
   }
   .top-stripe { height: 6px; background: var(--gold); width: 100%; }
   .wrap {
-    max-width: 860px;
+    max-width: 1130px;
     margin: 0 auto;
     padding: 24px 16px 40px;
   }
@@ -109,7 +109,7 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
     gap: 18px;
     margin-bottom: 28px;
   }
@@ -250,7 +250,7 @@
       <span class="brand-name">УЖЕ ТОГДА</span>
     </div>
     <h1>ИГРОВОЙ <span class="hl">АРХИВ</span></h1>
-    <p class="lead">Попробуй сам управлять техникой из наших выпусков — без скачивания, прямо в Telegram и браузере.</p>
+    <p class="lead">Посади «Буран», проведи луноход между кратерами или обыграй Ниматрон. Выбирай игру и начинай прямо здесь.</p>
   </header>
 
   <main class="grid">
@@ -281,6 +281,66 @@
         </div>
         <h2>Луноход-1 · Пульт</h2>
         <p>Веди 8-колёсную машину по кратерам Луны с реальной задержкой радиосигнала 2,6 секунды.</p>
+        <div class="cta-btn">ИГРАТЬ <span class="arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="./bits/">
+      <div class="thumb-wrap">
+        <img src="./assets/bits_preview.jpg" alt="Пять бит" loading="eager" />
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="year-tag">1948</span>
+          <span class="ep-tag">ВЫПУСК 20</span>
+        </div>
+        <h2>Пять бит</h2>
+        <p>Загадай число от 1 до 31. Хватит пяти ответов, чтобы его угадать.</p>
+        <div class="cta-btn">ИГРАТЬ <span class="arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="./cellular/">
+      <div class="thumb-wrap">
+        <img src="./assets/cellular_preview.jpg" alt="Звонок в дороге" loading="eager" />
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="year-tag">1947</span>
+          <span class="ep-tag">ВЫПУСК 18</span>
+        </div>
+        <h2>Звонок в дороге</h2>
+        <p>Отключи передачу звонка между вышками. Как далеко уедет машина без обрыва связи?</p>
+        <div class="cta-btn">ИГРАТЬ <span class="arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="./kvn-49/">
+      <div class="thumb-wrap">
+        <img src="./assets/kvn-49_preview.jpg" alt="Зачем телевизору вода?" loading="eager" />
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="year-tag">1949</span>
+          <span class="ep-tag">ВЫПУСК 13</span>
+        </div>
+        <h2>Зачем телевизору вода?</h2>
+        <p>Сдвинь линзу КВН-49, замедли луч и проверь, что меняется на экране.</p>
+        <div class="cta-btn">ИГРАТЬ <span class="arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="./nimatron/">
+      <div class="thumb-wrap">
+        <img src="./assets/nimatron_preview.jpg" alt="Десять огней" loading="eager" />
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="year-tag">1940</span>
+          <span class="ep-tag">ВЫПУСК 10</span>
+        </div>
+        <h2>Десять огней</h2>
+        <p>Обыграй Ниматрон. Гаси лампы в одном столбце за ход и оставь последний ход за собой.</p>
         <div class="cta-btn">ИГРАТЬ <span class="arrow">→</span></div>
       </div>
     </a>

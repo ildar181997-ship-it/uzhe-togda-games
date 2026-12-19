@@ -184,22 +184,34 @@ Promise.all([rocks.decode(),sprite.decode()]).then(()=>{
     if (tg && tg.initData !== undefined) {
       tg.ready();
       tg.expand();
+      if (tg.disableVerticalSwipes && document.getElementById('air')) tg.disableVerticalSwipes();
       if (tg.setHeaderColor) tg.setHeaderColor('#10100D');
       if (tg.setBackgroundColor) tg.setBackgroundColor('#10100D');
       if (tg.BackButton) {
         tg.BackButton.show();
-        tg.BackButton.onClick(function(){ window.location.href = '../'; });
+        tg.BackButton.onClick(function(){ window.location.replace('../?catalog=1'); });
       }
     }
   } catch (e) {}
   window.addEventListener('DOMContentLoaded', function(){
-    var inTg = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData);
+    var app = window.Telegram && window.Telegram.WebApp;
+    var inTg = !!(app && app.initData && app.BackButton && app.BackButton.isVisible);
     if (!inTg) {
       var a = document.createElement('a');
-      a.href = '../';
+      a.href = '../?catalog=1';
       a.textContent = '← Все игры';
       a.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99999;padding:6px 11px;border-radius:999px;background:rgba(16,16,13,0.78);border:1px solid rgba(247,187,37,0.45);color:#FEF0D4;font:700 12px/1 Arial,sans-serif;text-decoration:none;backdrop-filter:blur(6px);opacity:0.82;';
-      document.body.appendChild(a);
+      a.id = 'ut-catalog';
+      a.style.bottom = 'max(6px, env(safe-area-inset-bottom))';
+      a.style.pointerEvents = 'auto';
+      var pad = document.createElement('style');
+      pad.textContent = 'body:has(#ut-catalog) main{padding-bottom:max(48px,calc(env(safe-area-inset-bottom) + 42px))} @media(max-height:540px){body:has(#ut-catalog) #deck{transform:translateY(16px)}}';
+      document.head.appendChild(pad);
+      var main = document.querySelector('main');
+      if (main && !document.getElementById('air')) {
+        a.style.cssText = 'display:flex;width:max-content;max-width:100%;min-height:40px;align-items:center;margin:16px auto 0;padding:9px 16px;color:#fef0d4;background:#191916;border:1px solid #f7bb2577;border-radius:24px;font:700 14px/1 Arial,sans-serif;text-decoration:none';
+        main.appendChild(a);
+      } else document.body.appendChild(a);
     }
   });
 })();

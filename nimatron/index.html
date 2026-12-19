@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Уже тогда / 10 — Десять огней</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ffca36;color:#191815;font-family:Arial,sans-serif;background-image:radial-gradient(#ac4e0f37 1px,transparent 1.6px);background-size:7px 7px;min-height:100svh;display:grid;place-items:center;padding:18px 13px 22px}
+main{width:min(100%,456px);text-align:center}header,.bar,.keys,.bottom{display:flex;align-items:center;justify-content:space-between;gap:9px}
+header{margin-bottom:15px;padding:0 4px;font-weight:1000;font-size:13px;letter-spacing:-.6px}header i{height:2px;background:currentColor;flex:1}header b{font-size:18px;transform:rotate(-3deg);letter-spacing:-1.2px}header b span{padding:3px 4px;background:#171916;color:#fff2d5}
+h1{margin:0;font-size:clamp(34px,9.8vw,49px);font-family:Arial Black,Arial,sans-serif;font-weight:1000;letter-spacing:-.063em;line-height:1.23;transform:rotate(-3deg);text-shadow:1px 3px #ffeac2}
+p{margin:12px auto;font-weight:bold;font-size:clamp(14px,3.65vw,17px);line-height:1.21;max-width:403px}
+.case{background:#ffefc9;border:3px solid #211e17;border-radius:23px;padding:14px clamp(12px,4vw,23px) 17px;box-shadow:inset 0 -5px #dbb37c,0 6px #211e17,0 13px 19px #713b0933}
+.bar{font:900 14px 'Courier New',monospace;letter-spacing:1.5px;margin-bottom:10px}.screw{width:12px;height:12px;border-radius:50%;background:linear-gradient(43deg,#b6a384 35%,#756858 40%,#3c322d 53%,#fff4da 60%);border:1px solid #4b3b2b}.screw:last-child{transform:rotate(80deg)}
+.screen{background:linear-gradient(112deg,#243d40,#0f2427);box-shadow:inset 0 6px 9px #051316b3,0 2px white;border:3px solid #0a1616;border-radius:12px;color:#fff5dc;padding:10px 13px 7px}
+.lights{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.col{display:grid;place-items:center;gap:clamp(3px,.67vh,7px);padding:7px 0 4px;background:#0b1b2055;border:2px solid transparent;border-radius:11px}.active{border-color:#ffbd33;background:#ffba2517}
+button{cursor:pointer;font:inherit;color:inherit;border:0;touch-action:manipulation}button:focus-visible{outline:3px solid #239bee;outline-offset:3px}button:disabled{cursor:default}
+.bulb{width:clamp(31px,min(11.7vw,5.5vh),51px);aspect-ratio:1;padding:0;border-radius:50%;background:radial-gradient(ellipse at 34% 24%,#4e6262 0%,#334447 22%,#172529 67%);border:3px solid #091819;box-shadow:0 2px 1px #ffffff36,inset 0 1px 5px #010910}
+.on{background:radial-gradient(circle at 32% 25%,white 0% 7%,#fffdba 12%,#ffdb45 47%,#e98b08 80%);box-shadow:0 0 13px #ffbc386b,inset 0 0 2px 2px #fe9b00,0 2px 1px #ffffff59}
+.pick{background:radial-gradient(circle at 34% 24%,#fff8da 7%,#ff8553 18%,#e93811 67%);box-shadow:0 0 12px #ff461c99;outline:1px dashed #ffad83;outline-offset:1px}
+.count{font:900 20px 'Courier New',monospace;color:#fdf4de;line-height:20px;margin-top:3px}
+.readout{display:flex;justify-content:space-between;align-items:center;padding-bottom:9px;font:800 12px Arial;letter-spacing:.5px}.readout em{font-style:normal;color:#6affe6}
+#info{min-height:2.5em;display:grid;place-items:center;line-height:1.15;font-weight:700;font-size:15px;margin:9px 0}
+.keys button{font-weight:900;letter-spacing:-.25px;padding:11px;border-radius:9px;background:#ff5125;border:2px solid #231914;box-shadow:0 3px #261b12;color:#1c1111}.keys button:active:enabled{transform:translateY(2px);box-shadow:none}
+#go{flex:1}#go:disabled{background:#e6cda0;color:#62533e;box-shadow:0 2px #463728}#again{background:#fff8dc}
+.bottom{margin:17px 4px 0}.bottom button{padding:6px 0;background:none;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+aside{font-size:14px;text-align:left;font-weight:700;margin:7px 0 0;border-left:5px solid #fb4917;padding:9px 11px;background:#fff3d5;line-height:1.35}
+small{display:block;font-size:12px;margin-top:12px}a{color:inherit}
+@media(max-height:730px){body{padding-block:10px}header{margin-bottom:7px}h1{font-size:34px}p{margin:8px auto 9px;font-size:14px}.case{padding-top:10px}.bar{margin-bottom:6px}.bulb{width:32px}.bottom{margin-top:10px}small{margin-top:6px}}
+body{grid-template-columns:minmax(0,1fr)}main{min-width:0}
+@media(max-width:360px){.screen{padding-inline:6px}.lights{gap:3px}.keys button{padding-inline:7px}header{font-size:12px}}
+body{padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(48px,env(safe-area-inset-bottom))}</style></head><body>
+<main>
+<header><b>УЖЕ <span>ТОГДА</span></b><i></i>ВЫПУСК &nbsp; / &nbsp; 10</header>
+<h1>ДЕСЯТЬ ОГНЕЙ</h1>
+<p>Вы с машиной ходите по очереди. За ход гаси одну или несколько ламп в одном столбце. Кто погасит последнюю, тот и выиграл.</p>
+<section class="case">
+<div class="bar"><span class="screw"></span>ТЫ &nbsp; × &nbsp; НИМАТРОН<span class="screw"></span></div>
+<div class="screen"><div class="readout"><em id="turn">ТВОЙ ХОД</em><span id="left"></span></div><div class="lights" id="board"></div></div>
+<div id="info" role="status" aria-live="polite"></div>
+<div class="keys"><button id="go" disabled>Погасить</button><button id="again">Заново</button></div>
+</section>
+<div class="bottom"><button id="tip" aria-expanded="false">Дай подсказку</button><button id="sound">Звук включён</button></div>
+<aside id="hint" hidden></aside>
+<small>Задачка по мотивам игры «Ним» и <a href="https://patents.google.com/patent/US2215544A/en" target="_blank" rel="noopener">патента 1940 года</a></small>
+</main>
+<script>
+const $=id=>document.getElementById(id), go=$('go'),board=$('board'),hint=$('hint'),tip=$('tip');
+let lamps, choice, busy, ended, timer, sound=true, audio;
+function clickTone(freq) {
+ if(!sound)return;
+ try{audio??=new AudioContext();audio.resume();const start=audio.currentTime;
+ const osc=audio.createOscillator(),g=audio.createGain();osc.frequency.setValueAtTime(freq,start);osc.frequency.exponentialRampToValueAtTime(freq*.8,start+.09);
+ g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(.075,start+.004);g.gain.exponentialRampToValueAtTime(.0001,start+.15);
+ osc.connect(g).connect(audio.destination);osc.start(start);osc.stop(start+.17)}catch{}
+}
+function move(a){
+ const parity=a.reduce((x,n)=>x^n,0);
+ for(let i=0;i<a.length;i++){const next=a[i]^parity;if(next<a[i])return [i,a[i]-next]}
+ return [a.indexOf(Math.max(...a)),1]
+}
+function render(msg,title){
+ $('info').textContent=msg;$('turn').textContent=title||'ТВОЙ ХОД';$('left').textContent='ГОРИТ '+lamps.reduce((s,x)=>s+x,0)+' / 10';
+ board.replaceChildren();
+ lamps.forEach((n,i)=>{
+ const col=document.createElement('div');col.className='col'+(choice?.[0]===i?' active':'');
+ for(let j=5;j>0;j--){
+ const b=document.createElement('button'),take=n-j+1,on=j<=n,sel=on&&choice?.[0]===i&&choice[1]>=take;
+ b.className='bulb'+(on?' on':'')+(sel?' pick':'');b.disabled=!on||busy||ended;
+ b.setAttribute('aria-label','Столбец '+(i+1)+(on?', погасить '+take:' — выключено'));b.setAttribute('aria-pressed',!!sel);
+ b.onclick=()=>{choice=[i,take];clickTone(445+take*47);render('Красным отмечен твой выбор. Можно поменять.');go.focus({preventScroll:true})};
+ col.append(b)}
+ const c=document.createElement('div');c.className='count';c.textContent=n;col.append(c);board.append(col)});
+ go.disabled=!choice||busy||ended;go.textContent=choice?'Погасить '+choice[1]:'Погасить';
+}
+function reset(){
+ clearTimeout(timer);lamps=[5,3,1,1];choice=null;busy=ended=false;hint.hidden=true;tip.setAttribute('aria-expanded','false');tip.textContent='Дай подсказку';
+ render('Нажми на огонёк. Погаснут он и все огоньки над ним.')
+}
+function finish(win){
+ busy=false;ended=true;choice=null;
+ render(win?'Последний ход за тобой. Машина побеждена!':'Машина погасила последнюю лампу. Попробуй ещё раз.',win?'ПОБЕДА!':'ПОБЕДА МАШИНЫ');clickTone(win?930:238)
+}
+go.onclick=()=>{
+ if(!choice||busy||ended)return;
+ lamps[choice[0]]-=choice[1];choice=null;clickTone(378);
+ if(!lamps.some(Boolean))return finish(true);
+ busy=true;render('Сейчас ход машины…','ХОД МАШИНЫ');
+ timer=setTimeout(()=>{
+ const [i,k]=move(lamps);lamps[i]-=k;busy=false;clickTone(307);
+ if(!lamps.some(Boolean))return finish(false);
+ render('Машина погасила '+k+' в столбце № '+(i+1)+'. Твоя очередь!')
+ },890)
+};
+$('again').onclick=()=>{reset();clickTone(577)};
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Звук включён':'Звук выключен';clickTone(510)};
+tip.onclick=()=>{hint.hidden=!hint.hidden;tip.setAttribute('aria-expanded',!hint.hidden);tip.textContent=hint.hidden?'Дай подсказку':'Спрятать подсказку';hint.textContent='Сначала сделай две пары одинаковых столбцов. После каждого хода машины гаси столько же ламп во втором столбце той же пары. Так последний ход останется за тобой.'};
+reset()
+</script>
+
+<!-- УЖЕ ТОГДА · Telegram & Hub Mini App Adapter -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+(function(){
+  try {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (tg && tg.initData !== undefined) {
+      tg.ready();
+      tg.expand();
+      if (tg.disableVerticalSwipes && document.getElementById('air')) tg.disableVerticalSwipes();
+      if (tg.setHeaderColor) tg.setHeaderColor('#10100D');
+      if (tg.setBackgroundColor) tg.setBackgroundColor('#10100D');
+      if (tg.BackButton) {
+        tg.BackButton.show();
+        tg.BackButton.onClick(function(){ window.location.replace('../?catalog=1'); });
+      }
+    }
+  } catch (e) {}
+  window.addEventListener('DOMContentLoaded', function(){
+    var app = window.Telegram && window.Telegram.WebApp;
+    var inTg = !!(app && app.initData && app.BackButton && app.BackButton.isVisible);
+    if (!inTg) {
+      var a = document.createElement('a');
+      a.href = '../?catalog=1';
+      a.textContent = '← Все игры';
+      a.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99999;padding:6px 11px;border-radius:999px;background:rgba(16,16,13,0.78);border:1px solid rgba(247,187,37,0.45);color:#FEF0D4;font:700 12px/1 Arial,sans-serif;text-decoration:none;backdrop-filter:blur(6px);opacity:0.82;';
+      a.id = 'ut-catalog';
+      a.style.bottom = 'max(6px, env(safe-area-inset-bottom))';
+      a.style.pointerEvents = 'auto';
+      var pad = document.createElement('style');
+      pad.textContent = 'body:has(#ut-catalog) main{padding-bottom:max(48px,calc(env(safe-area-inset-bottom) + 42px))} @media(max-height:540px){body:has(#ut-catalog) #deck{transform:translateY(16px)}}';
+      document.head.appendChild(pad);
+      var main = document.querySelector('main');
+      if (main && !document.getElementById('air')) {
+        a.style.cssText = 'display:flex;width:max-content;max-width:100%;min-height:40px;align-items:center;margin:16px auto 0;padding:9px 16px;color:#fef0d4;background:#191916;border:1px solid #f7bb2577;border-radius:24px;font:700 14px/1 Arial,sans-serif;text-decoration:none';
+        main.appendChild(a);
+      } else document.body.appendChild(a);
+    }
+  });
+})();
+</script>
+</body></html>

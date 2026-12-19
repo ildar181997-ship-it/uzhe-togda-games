@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10100d">
+<title>Пять бит · УЖЕ ТОГДА</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--background:#10100d;--foreground:#fef0d4;--card:#232522;--card-foreground:#fff2d8;--muted-foreground:#b9b4a9;--viz-series-1:#ffcb42;--viz-series-2:#84dafa;--orange:#f37528;--yellow:#f7bb25;--red:#fe815d}
+body{margin:0;display:flex;min-height:100vh;min-height:100svh;align-items:center;color:var(--foreground);background:radial-gradient(#fff1cf0b 1px,transparent 1.3px) 0 0/7px 7px,radial-gradient(ellipse at top,#30231455,transparent 76%),var(--background);font:16px/1.38 Arial,sans-serif}
+main{margin:auto;width:min(100%,658px);padding:22px 20px 42px;padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(48px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:15px;border-bottom:1px solid #fff2}
+strong{font-weight:1000;letter-spacing:-.045em;font-size:18px}i{color:var(--yellow);letter-spacing:-2px;font-style:normal;margin-right:6px}
+strong b{display:inline-block;padding:0 5px;color:var(--background);background:var(--yellow);transform:rotate(-2deg)}
+header span{font:bold 12px ui-monospace,monospace;color:#c5bdab;letter-spacing:1px}
+h1{margin:24px 0 9px;font-size:clamp(35px,9vw,61px);line-height:1;letter-spacing:-.055em;font-weight:1000;text-transform:uppercase}
+p{color:#e6dcc9;font-size:clamp(16px,3vw,19px);margin:12px 0 25px;max-width:550px}p b{color:var(--yellow)}
+button{color:var(--foreground);background:var(--card);border:1px solid #fef0d431;padding:12px 16px;border-radius:10px;min-height:49px;font:800 17px/1 Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.51;cursor:default}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible{outline:3px solid #9cceff;outline-offset:3px}
+button.btn-primary{background:var(--yellow);border-color:var(--yellow);color:#15130b}button.btn-ghost{background:transparent;font-size:14px}
+button.btn-block{width:100%}
+h3{margin:0}
+.ut-code{font:14px/1.2 ui-monospace,monospace}
+#ut-five-1948 .ut-machine .ut-glass{background:radial-gradient(ellipse at 37% 26%,#59625a,#1f261f 69%);box-shadow:0 0 0 2px #918f75,0 3px 5px #090b08;color:var(--foreground)}
+#ut-five-1948 .ut-machine [data-bit="1"] .ut-glass{background:radial-gradient(ellipse at 35% 25%,#fffac7,#f7bb25 61%,#df431a);box-shadow:0 0 19px #ffbd4566;color:#111}
+#ut-five-1948 .ut-machine [data-bit="now"] .ut-glass{box-shadow:0 0 0 3px #181914,0 0 0 6px var(--yellow)}
+#drive18{background:linear-gradient(135deg,#242420,#191c1d);border:1px solid #fef0d42b;border-radius:18px;padding:18px}
+#drive18 .info18{font:bold 16px/1.3 Arial,sans-serif;text-align:center;color:var(--yellow);margin-bottom:12px}
+#drive18 .info18.off18{color:var(--red)}
+#drive18 .control18{margin:19px 0 5px;font-size:14px}
+#drive18 .going18{display:grid;grid-template-columns:minmax(106px,1fr) auto;gap:12px}
+.form-range{width:100%;margin:0;min-height:32px;accent-color:var(--yellow);cursor:ew-resize}
+.form-check{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;font-weight:600;line-height:1.16}
+.form-check input{flex-shrink:0;appearance:none;background:#474943;width:42px;height:26px;border:2px solid #8888;border-radius:14px;cursor:pointer;margin:0}
+.form-check input:before{content:"";display:block;width:18px;height:18px;margin:2px;background:#fff2d4;border-radius:50%;transition:transform .2s}
+.form-check input:checked{background:var(--yellow);border-color:var(--yellow)}
+.form-check input:checked:before{transform:translateX(16px);background:var(--background)}
+@media(max-width:480px){#drive18{padding:14px 12px}.form-check-label{font-size:14px;max-width:95px}#drive18 .info18{font-size:14px}button{padding:11px 10px}#run18{font-size:16px}}
+@media(max-width:355px){#drive18 .going18{display:flex;flex-direction:column}#run18{width:100%}.form-check-label{max-width:none}}
+@media(min-width:720px) and (max-height:720px){main{padding:14px 18px 26px}h1{font-size:36px;margin:12px 0 5px}p{font-size:15px;margin:6px 0 12px}header{padding-bottom:8px}#ut-five-1948 .ut-machine .ut-board,#ut-five-1948 .ut-machine .ut-solved{min-height:164px}#drive18 .control18{margin-top:6px}#drive18{padding-block:11px}}
+
+</style></head>
+<body class="ep20"><main>
+<header><strong><i>(((•)))</i> УЖЕ <b>ТОГДА</b></strong><span>№ 20 &nbsp; / &nbsp; 1948</span></header>
+<h1>Пять бит</h1><p>Загадай число от <b>1 до 31</b>. Видишь его на табло — нажми «Да». Через пять ответов машина назовёт число.</p>
+<div id="ut-five-1948">
+  <style>
+    #ut-five-1948{container-type:inline-size;--metal:color-mix(in srgb,var(--foreground) 15%,var(--background));--lamp:color-mix(in srgb,var(--yellow) 73%,var(--orange));--ink:var(--foreground);--lit:color-mix(in srgb,var(--orange) 45%,var(--foreground));font-variant-numeric:tabular-nums;color:var(--ink)}
+    #ut-five-1948 [hidden]{display:none!important}
+    #ut-five-1948 .ut-top{display:flex;align-items:center;gap:10px;padding:5px 0 12px;letter-spacing:.035em;font-weight:700;font-size:13px}
+    #ut-five-1948 .ut-top b{background:var(--lamp);color:color-mix(in srgb,var(--foreground) 98%,var(--orange));padding:2px 5px;display:inline-block;transform:rotate(-3deg)}
+    #ut-five-1948 .ut-top b{background:color-mix(in srgb,var(--lamp) 54%,var(--background))}
+    #ut-five-1948 .ut-frame{display:grid;grid-template-columns:1fr;gap:14px}
+    #ut-five-1948 .ut-machine{background:linear-gradient(165deg,var(--metal),var(--card) 47%,var(--metal));border-radius:18px;padding:14px clamp(12px,4cqw,26px);position:relative}
+    #ut-five-1948 .ut-lamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:6px;max-width:500px;margin:auto}
+    #ut-five-1948 .ut-plug{display:grid;gap:4px;justify-items:center;font-size:13px;line-height:1.25;font-weight:600}
+    #ut-five-1948 .ut-glass{display:grid;place-content:center;position:relative;background:radial-gradient(ellipse at 34% 22%,var(--card) 4%,var(--metal) 48%,var(--muted-foreground) 155%);width:clamp(34px,8cqw,50px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px var(--muted-foreground),0 0 0 4px var(--card),0 3px 3px 4px color-mix(in srgb,var(--foreground) 16%,transparent);margin:6px 0;font-size:clamp(18px,4.4cqw,24px);font-weight:750}
+    #ut-five-1948 .ut-glass:before{content:"";width:25%;height:9%;border-radius:100%;position:absolute;top:12%;left:20%;transform:rotate(-24deg);background:color-mix(in srgb,var(--card) 65%,transparent)}
+    #ut-five-1948 [data-bit="1"] .ut-glass{color:var(--ink);background:radial-gradient(ellipse at 49% 50%,var(--background) 12%,color-mix(in srgb,var(--lamp) 50%,var(--background)) 49%,var(--orange));box-shadow:0 0 0 2px var(--lit),0 0 0 4px var(--card),0 0 17px 5px color-mix(in srgb,var(--lamp) 66%,transparent)}
+    #ut-five-1948 [data-bit="now"] .ut-glass{box-shadow:0 0 0 2px var(--card),0 0 0 5px var(--lit)}
+    #ut-five-1948 .ut-rail{display:flex;justify-content:space-between;gap:6px;align-items:center;margin:17px 0 9px;flex-wrap:wrap}
+    #ut-five-1948 .ut-rail h3{font-size:clamp(17px,3.8cqw,21px);letter-spacing:-.025em}
+    #ut-five-1948 .ut-count{font-size:14px;font-weight:650}
+    #ut-five-1948 .ut-board{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;align-items:stretch;gap:4px;min-height:clamp(170px,39cqw,226px)}
+    #ut-five-1948 .ut-board span{display:grid;place-content:center;font-size:clamp(21px,5.2cqw,32px);font-weight:590;background:var(--card);color:var(--card-foreground);border-radius:6px}
+    #ut-five-1948 .ut-board span:nth-child(8n+5),#ut-five-1948 .ut-board span:nth-child(8n+6),#ut-five-1948 .ut-board span:nth-child(8n+7),#ut-five-1948 .ut-board span:nth-child(8n+8){background:color-mix(in srgb,var(--lamp) 8%,var(--card))}
+    #ut-five-1948 .ut-solved{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:clamp(170px,39cqw,226px);background:var(--card);border-radius:10px;color:var(--card-foreground)}
+    #ut-five-1948 .ut-answer{font-size:clamp(72px,16cqw,110px);font-weight:850;line-height:1;letter-spacing:-.065em}
+    #ut-five-1948 .ut-sum{font-size:clamp(16px,3.8cqw,22px);font-weight:650}
+    #ut-five-1948 .ut-foot{display:grid;gap:8px;grid-template-columns:1fr 1fr auto;align-items:center}
+    #ut-five-1948 .ut-span{grid-column:1 / 3}
+    @media(prefers-reduced-motion:no-preference){#ut-five-1948 .ut-enter{animation:ut-appear-1948 .22s ease-out both}@keyframes ut-appear-1948{from{opacity:.42;transform:translateY(4px)}to{opacity:1;transform:none}}}
+  </style>
+  <div class="ut-frame">
+    <div class="ut-machine">
+      <div class="ut-lamps" aria-label="Пять ламп" role="group"></div>
+      <div class="ut-rail" aria-live="polite"><h3 id="ut-ask-20"></h3><span class="ut-count"></span></div>
+      <div class="ut-board" role="group" aria-labelledby="ut-ask-20"></div>
+      <div class="ut-solved" aria-live="polite" hidden>
+        <div class="ut-answer"></div>
+        <div class="ut-sum"></div>
+        <div class="ut-code"></div>
+      </div>
+    </div>
+    <div class="ut-foot">
+      <button type="button" class="btn btn-primary btn-block" data-ut="yes">Да</button>
+      <button type="button" class="btn btn-block" data-ut="no">Нет</button>
+      <div class="ut-span" hidden><button type="button" class="btn btn-primary btn-block" data-ut="play">Ещё раз</button></div>
+      <button type="button" class="btn btn-ghost" data-ut="undo" disabled>Назад</button>
+    </div>
+  </div>
+  <script>
+    (()=>{
+      const root=document.getElementById('ut-five-1948')
+      const q=sel=>root.querySelector(sel)
+      const btn=name=>q('[data-ut="'+name+'"]')
+      const weights=[16,8,4,2,1]
+      const board=q('.ut-board'), result=q('.ut-solved'), lamps=q('.ut-lamps')
+      const yes=btn('yes'), no=btn('no'), undo=btn('undo'), replay=btn('play')
+      let bits=[]
+      const add=(parent,tag,cls,txt)=>{
+        const node=document.createElement(tag)
+        node.className=cls
+        node.textContent=txt
+        parent.appendChild(node)
+        return node
+      }
+      function render(){
+        const n=bits.length, done=n===5
+        const selected=weights.filter((w,i)=>bits[i]===1)
+        const value=selected.reduce((a,b)=>a+b,0)
+        lamps.replaceChildren()
+        weights.forEach((w,i)=>{
+          const item=add(lamps,'div','ut-plug','')
+          item.dataset.bit=i<n?String(bits[i]):i===n?'now':'wait'
+          const mark=i<n?String(bits[i]):i===n?'?':'·'
+          add(item,'span','ut-glass',mark)
+          add(item,'span','',done?String(w):i<n?(bits[i]?'Да':'Нет'):i===n?'Сейчас':'—')
+          item.setAttribute('aria-label','Лампа '+(i+1)+', '+(i<n?(bits[i]?'горит':'погашена'):'без ответа')+(done?', вес '+w:''))
+        })
+        q('#ut-ask-20').textContent=done?(value?'Твоё число':'Все лампы погасли'):'Твоё число здесь?'
+        q('.ut-count').textContent=done?'5 бит':(n+1)+' / 5'
+        board.hidden=done
+        result.hidden=!done
+        yes.hidden=no.hidden=done
+        q('.ut-span').hidden=!done
+        undo.disabled=n===0
+        board.replaceChildren()
+        if(!done){
+          for(let i=1;i<=31;i++) if(i&weights[n]) add(board,'span','ut-enter',String(i))
+        }else{
+          q('.ut-answer').textContent=String(value)
+          q('.ut-sum').textContent=value?(selected.length===1?'Одна лампа на '+value:selected.join(' + ')):'Пять ответов «нет»'
+          q('.ut-code').textContent=value===20?'10100 · Наш юбилейный выпуск!':value?'Двоичный код '+bits.join(''):'Загадай число от 1 до 31 и повтори.'
+          result.classList.add('ut-enter')
+        }
+      }
+      const act=next=>{
+        bits=next
+        render()
+        if(bits.length===5) replay.focus({preventScroll:true})
+        else if(!bits.length) yes.focus({preventScroll:true})
+      }
+      yes.addEventListener('click',()=>{if(bits.length<5)act(bits.concat(1))})
+      no.addEventListener('click',()=>{if(bits.length<5)act(bits.concat(0))})
+      undo.addEventListener('click',()=>{if(bits.length)act(bits.slice(0,-1))})
+      replay.addEventListener('click',()=>act([]))
+      render()
+    })()
+  </script>
+</div>
+
+</main>
+<!-- УЖЕ ТОГДА · Telegram & Hub Mini App Adapter -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+(function(){
+  try {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (tg && tg.initData !== undefined) {
+      tg.ready();
+      tg.expand();
+      if (tg.disableVerticalSwipes && document.getElementById('air')) tg.disableVerticalSwipes();
+      if (tg.setHeaderColor) tg.setHeaderColor('#10100D');
+      if (tg.setBackgroundColor) tg.setBackgroundColor('#10100D');
+      if (tg.BackButton) {
+        tg.BackButton.show();
+        tg.BackButton.onClick(function(){ window.location.replace('../?catalog=1'); });
+      }
+    }
+  } catch (e) {}
+  window.addEventListener('DOMContentLoaded', function(){
+    var app = window.Telegram && window.Telegram.WebApp;
+    var inTg = !!(app && app.initData && app.BackButton && app.BackButton.isVisible);
+    if (!inTg) {
+      var a = document.createElement('a');
+      a.href = '../?catalog=1';
+      a.textContent = '← Все игры';
+      a.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99999;padding:6px 11px;border-radius:999px;background:rgba(16,16,13,0.78);border:1px solid rgba(247,187,37,0.45);color:#FEF0D4;font:700 12px/1 Arial,sans-serif;text-decoration:none;backdrop-filter:blur(6px);opacity:0.82;';
+      a.id = 'ut-catalog';
+      a.style.bottom = 'max(6px, env(safe-area-inset-bottom))';
+      a.style.pointerEvents = 'auto';
+      var pad = document.createElement('style');
+      pad.textContent = 'body:has(#ut-catalog) main{padding-bottom:max(48px,calc(env(safe-area-inset-bottom) + 42px))} @media(max-height:540px){body:has(#ut-catalog) #deck{transform:translateY(16px)}}';
+      document.head.appendChild(pad);
+      var main = document.querySelector('main');
+      if (main && !document.getElementById('air')) {
+        a.style.cssText = 'display:flex;width:max-content;max-width:100%;min-height:40px;align-items:center;margin:16px auto 0;padding:9px 16px;color:#fef0d4;background:#191916;border:1px solid #f7bb2577;border-radius:24px;font:700 14px/1 Arial,sans-serif;text-decoration:none';
+        main.appendChild(a);
+      } else document.body.appendChild(a);
+    }
+  });
+})();
+</script>
+</body></html>
