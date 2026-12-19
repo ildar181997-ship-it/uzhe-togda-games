@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no" />
+<title>УЖЕ ТОГДА · Мини-игры к выпускам</title>
+<meta name="description" content="Интерактивные мини-игры по мотивам выпусков «УЖЕ ТОГДА»: посади «Буран» при боковом ветре, проведи «Луноход-1» с задержкой сигнала 2,6 с." />
+<meta property="og:title" content="УЖЕ ТОГДА · Мини-игры" />
+<meta property="og:description" content="Посади «Буран» без двигателей или проведи «Луноход-1» по кратерам Луны прямо в браузере и Telegram." />
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+// Instant deep-link routing for Telegram startapp (?tgWebAppStartParam=buran) or ?game=buran
+(function(){
+  var ROUTES = {"buran":"./buran/","lunokhod":"./lunokhod/"};
+  try {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    var p = new URLSearchParams(window.location.search);
+    var start = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param)
+      || p.get('tgWebAppStartParam')
+      || p.get('startapp')
+      || p.get('game')
+      || (window.location.hash || '').replace(/^#/, '');
+    if (start && ROUTES[start]) {
+      window.location.replace(ROUTES[start]);
+      return;
+    }
+    if (tg && tg.ready) {
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor('#10100D');
+      if (tg.setBackgroundColor) tg.setBackgroundColor('#10100D');
+      if (tg.BackButton) tg.BackButton.hide();
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg: #10100D;
+    --card: #181813;
+    --gold: #F7BB25;
+    --amber: #FEC026;
+    --red: #DF431A;
+    --cream: #FEF0D4;
+    --muted: rgba(254, 240, 212, 0.72);
+    --line: rgba(247, 187, 37, 0.24);
+  }
+  html, body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    overflow-x: hidden;
+  }
+  body {
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(247, 187, 37, 0.14), transparent 58%),
+      radial-gradient(rgba(255, 240, 212, 0.055) 1px, transparent 1px);
+    background-size: 100% 100%, 16px 16px;
+  }
+  .top-stripe { height: 6px; background: var(--gold); width: 100%; }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+  }
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .brand-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .brand-name {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: var(--cream);
+  }
+  h1 {
+    font-size: clamp(28px, 6.8vw, 42px);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hl {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--bg);
+    padding: 3px 12px 4px;
+    transform: rotate(-1.5deg);
+    box-shadow: 5px 5px 0 var(--red);
+    margin-left: 4px;
+  }
+  .lead {
+    max-width: 560px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .card:hover, .card:active {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+  }
+  .thumb-wrap {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: #0b0b09;
+    overflow: hidden;
+  }
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .year-tag {
+    background: var(--red);
+    color: var(--cream);
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    box-shadow: 3px 3px 0 var(--gold);
+  }
+  .ep-tag {
+    background: rgba(16, 16, 13, 0.82);
+    border: 1px solid rgba(254, 240, 212, 0.25);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 4px 9px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .card-body h2 {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 6px;
+    color: var(--cream);
+  }
+  .card-body p {
+    font-size: 13.5px;
+    line-height: 1.42;
+    color: var(--muted);
+    margin-bottom: 16px;
+    flex: 1;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: var(--amber);
+    color: var(--bg);
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    padding: 12px 16px;
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 var(--red);
+  }
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    text-align: center;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: rgba(254, 240, 212, 0.07);
+    border: 1px solid rgba(254, 240, 212, 0.16);
+  }
+  .links a.primary {
+    background: rgba(247, 187, 37, 0.16);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .copy {
+    font-size: 12px;
+    color: rgba(254, 240, 212, 0.45);
+  }
+  .bottom-stripe { height: 6px; background: var(--red); width: 100%; }
+</style>
+</head>
+<body>
+<div class="top-stripe"></div>
+<div class="wrap">
+  <header>
+    <div class="brand-row">
+      <svg width="36" height="22" viewBox="0 0 120 74" aria-hidden="true">
+        <path d="M 49 25 A 16 16 0 0 0 49 49 M 71 25 A 16 16 0 0 1 71 49" fill="none" stroke="#FEF0D4" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 41 16 A 28 28 0 0 0 41 58 M 79 16 A 28 28 0 0 1 79 58" fill="none" stroke="#FEF0D4" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M 33 8 A 40 40 0 0 0 33 66 M 87 8 A 40 40 0 0 1 87 66" fill="none" stroke="#F7BB25" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="60" cy="37" r="9.5" fill="#DF431A"/>
+      </svg>
+      <span class="brand-name">УЖЕ ТОГДА</span>
+    </div>
+    <h1>ИГРОВОЙ <span class="hl">АРХИВ</span></h1>
+    <p class="lead">Попробуй сам управлять техникой из наших выпусков — без скачивания, прямо в Telegram и браузере.</p>
+  </header>
+
+  <main class="grid">
+
+    <a class="card" href="./buran/">
+      <div class="thumb-wrap">
+        <img src="./assets/buran_preview.jpg" alt="Посади «Буран»" loading="eager" />
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="year-tag">1988</span>
+          <span class="ep-tag">ХИТ · НОВИНКА</span>
+        </div>
+        <h2>Посади «Буран»</h2>
+        <p>Один заход без тяги двигателей. Порывы бокового ветра и касание полосы Байконура.</p>
+        <div class="cta-btn">ИГРАТЬ <span class="arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="./lunokhod/">
+      <div class="thumb-wrap">
+        <img src="./assets/lunokhod_preview.jpg" alt="Луноход-1 · Пульт" loading="eager" />
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="year-tag">1970</span>
+          <span class="ep-tag">ВЫПУСК 34</span>
+        </div>
+        <h2>Луноход-1 · Пульт</h2>
+        <p>Веди 8-колёсную машину по кратерам Луны с реальной задержкой радиосигнала 2,6 секунды.</p>
+        <div class="cta-btn">ИГРАТЬ <span class="arrow">→</span></div>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    <div class="links">
+      <a class="primary" href="https://t.me/uzhe_togda" target="_blank" rel="noopener">Telegram @uzhe_togda</a>
+      <a href="https://www.youtube.com/@uzhe_togda" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://vk.ru/uzhe_togda" target="_blank" rel="noopener">VK</a>
+      <a href="https://rutube.ru/channel/84058529/" target="_blank" rel="noopener">RUTUBE</a>
+    </div>
+    <div class="copy">УЖЕ ТОГДА · Интерактивные реконструкции · Новые игры добавляются с выходами выпусков</div>
+  </footer>
+</div>
+<div class="bottom-stripe"></div>
+</body>
+</html>
