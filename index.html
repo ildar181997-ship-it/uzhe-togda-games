@@ -4,14 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no" />
 <title>УЖЕ ТОГДА · Мини-игры к выпускам</title>
-<meta name="description" content="Интерактивные мини-игры по мотивам выпусков «УЖЕ ТОГДА»: посади «Буран» при боковом ветре, проведи «Луноход-1» с задержкой сигнала 2,6 с." />
+<meta name="description" content="Интерактивные мини-игры по мотивам выпусков «УЖЕ ТОГДА»: посади «Буран», проведи «Луноход-1», пройди угадайку и полопай пупырку." />
 <meta property="og:title" content="УЖЕ ТОГДА · Мини-игры" />
-<meta property="og:description" content="Посади «Буран» без двигателей или проведи «Луноход-1» по кратерам Луны прямо в браузере и Telegram." />
+<meta property="og:description" content="7 мини-игр по выпускам «УЖЕ ТОГДА»: посади «Буран», проведи «Луноход-1» и пройди угадайку прямо в Telegram и VK." />
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 // Instant deep-link routing for Telegram startapp (?tgWebAppStartParam=buran) or ?game=buran
 (function(){
-  var ROUTES = {"buran":"./buran/","lunokhod":"./lunokhod/","bits":"./bits/","cellular":"./cellular/","kvn-49":"./kvn-49/","nimatron":"./nimatron/"};
+  var ROUTES = {"buran":"./buran/","lunokhod":"./lunokhod/","pop-quiz":"./pop-quiz/","bits":"./bits/","cellular":"./cellular/","kvn-49":"./kvn-49/","nimatron":"./nimatron/"};
   try {
     var tg = window.Telegram && window.Telegram.WebApp;
     var p = new URLSearchParams(window.location.search);
@@ -352,11 +352,11 @@
       <span class="brand-name">УЖЕ ТОГДА</span>
     </div>
     <h1>ИГРОВОЙ <span class="hl">АРХИВ</span></h1>
-    <p class="lead">Посади «Буран», проведи луноход между кратерами или обыграй Ниматрон. Выбирай игру и начинай прямо здесь.</p>
+    <p class="lead">Посади «Буран», проведи луноход между кратерами, пройди угадайку или обыграй Ниматрон. Выбирай игру и начинай прямо здесь.</p>
     <div class="progress-box" id="ut-progress">
       <div class="progress-head">
         <span>КОЛЛЕКЦИЯ ВЫПУСКОВ</span>
-        <span id="ut-prog-label">0 из 6</span>
+        <span id="ut-prog-label">0 из 7</span>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="ut-prog-fill"></div></div>
     </div>
@@ -392,6 +392,22 @@
         </div>
         <h2>Луноход-1 · Пульт</h2>
         <p>Веди 8-колёсную машину по кратерам Луны с реальной задержкой радиосигнала 2,6 секунды.</p>
+        <div class="cta-btn">ИГРАТЬ <span class="arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card" data-slug="pop-quiz" href="./pop-quiz/">
+      <div class="thumb-wrap">
+        <img src="./assets/pop-quiz_preview.jpg" alt="Три изобретения" loading="eager" />
+        <span class="played-pill" aria-hidden="true">✓ СЫГРАНО</span>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="year-tag">1957</span>
+          <span class="ep-tag">ВЫПУСК 30</span>
+        </div>
+        <h2>Три изобретения</h2>
+        <p>Угадай, к чему привели три опыта. В финале можно полопать пупырку.</p>
         <div class="cta-btn">ИГРАТЬ <span class="arrow">→</span></div>
       </div>
     </a>
@@ -491,7 +507,7 @@
 <div class="bottom-stripe"></div>
 <script>
 (function(){
-  var total = 6;
+  var total = 7;
   var isVk = /[?&]vk_app_id=/.test(window.location.search) || sessionStorage.getItem('ut_env') === 'vk';
   var tg = window.Telegram && window.Telegram.WebApp;
   // 1. Collector progress from localStorage
@@ -524,7 +540,7 @@
   var shareBtn = document.getElementById('ut-share-btn');
   if (shareBtn) {
     shareBtn.addEventListener('click', function(){
-      var shareText = 'Сможешь посадить «Буран» при боковом ветре или провести «Луноход-1» с задержкой 2,6 с? 6 мини-игр от «УЖЕ ТОГДА» прямо в Telegram:';
+      var shareText = 'Сможешь посадить «Буран» при боковом ветре или пройти угадайку про 3 случайных изобретения? ' + total + ' мини-игр от «УЖЕ ТОГДА» прямо в Telegram:';
       var shareUrl = 'https://t.me/uzhe_togda_post_bot/play';
       var tgShare = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(shareText);
       if (tg && tg.openTelegramLink) { tg.openTelegramLink(tgShare); }
