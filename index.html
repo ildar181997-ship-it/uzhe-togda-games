@@ -15,13 +15,18 @@
   try {
     var tg = window.Telegram && window.Telegram.WebApp;
     var p = new URLSearchParams(window.location.search);
+    var isVk = p.has('vk_app_id') || sessionStorage.getItem('ut_env') === 'vk';
+    if (isVk) {
+      try { sessionStorage.setItem('ut_env', 'vk'); } catch (e) {}
+      try { window.parent.postMessage({ handler: 'VKWebAppInit', params: {} }, '*'); } catch (e) {}
+    }
     var start = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param)
       || p.get('tgWebAppStartParam')
       || p.get('startapp')
       || p.get('game')
       || (window.location.hash || '').replace(/^#/, '');
     if (!p.has('catalog') && start && Object.prototype.hasOwnProperty.call(ROUTES,start)) {
-      window.location.replace(ROUTES[start]);
+      window.location.replace(ROUTES[start] + (isVk ? '?vk_app_id=1' : ''));
       return;
     }
     if (tg && tg.ready) {
@@ -233,6 +238,103 @@
     font-size: 12px;
     color: rgba(254, 240, 212, 0.45);
   }
+  .played-pill {
+    display: none;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: rgba(16, 16, 13, 0.88);
+    border: 1px solid #72E0A8;
+    color: #72E0A8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 4px 9px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .card.is-played .played-pill { display: inline-block; }
+  .progress-box {
+    margin-top: 14px;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(254, 240, 212, 0.05);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+    margin-bottom: 7px;
+  }
+  .progress-head span:last-child { color: var(--gold); }
+  .progress-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(254, 240, 212, 0.12);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold), var(--red));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .growth-banner {
+    background: linear-gradient(135deg, rgba(247, 187, 37, 0.12), rgba(223, 67, 26, 0.10));
+    border: 1.5px solid rgba(247, 187, 37, 0.38);
+    border-radius: 16px;
+    padding: 18px 16px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .growth-banner h3 {
+    font-size: 17px;
+    font-weight: 900;
+    margin-bottom: 6px;
+    color: var(--cream);
+  }
+  .growth-banner p {
+    font-size: 13px;
+    line-height: 1.42;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .growth-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .gbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+  }
+  .gbtn-gold {
+    background: var(--amber);
+    color: var(--bg);
+    box-shadow: 3px 3px 0 var(--red);
+  }
+  .gbtn-ghost {
+    background: rgba(254, 240, 212, 0.08);
+    border: 1px solid rgba(254, 240, 212, 0.24);
+    color: var(--cream);
+  }
   .bottom-stripe { height: 6px; background: var(--red); width: 100%; }
 </style>
 </head>
@@ -251,13 +353,21 @@
     </div>
     <h1>ИГРОВОЙ <span class="hl">АРХИВ</span></h1>
     <p class="lead">Посади «Буран», проведи луноход между кратерами или обыграй Ниматрон. Выбирай игру и начинай прямо здесь.</p>
+    <div class="progress-box" id="ut-progress">
+      <div class="progress-head">
+        <span>КОЛЛЕКЦИЯ ВЫПУСКОВ</span>
+        <span id="ut-prog-label">0 из 6</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="ut-prog-fill"></div></div>
+    </div>
   </header>
 
   <main class="grid">
 
-    <a class="card" href="./buran/">
+    <a class="card" data-slug="buran" href="./buran/">
       <div class="thumb-wrap">
         <img src="./assets/buran_preview.jpg" alt="Посади «Буран»" loading="eager" />
+        <span class="played-pill" aria-hidden="true">✓ СЫГРАНО</span>
       </div>
       <div class="card-body">
         <div class="meta-row">
@@ -270,9 +380,10 @@
       </div>
     </a>
 
-    <a class="card" href="./lunokhod/">
+    <a class="card" data-slug="lunokhod" href="./lunokhod/">
       <div class="thumb-wrap">
         <img src="./assets/lunokhod_preview.jpg" alt="Луноход-1 · Пульт" loading="eager" />
+        <span class="played-pill" aria-hidden="true">✓ СЫГРАНО</span>
       </div>
       <div class="card-body">
         <div class="meta-row">
@@ -285,9 +396,10 @@
       </div>
     </a>
 
-    <a class="card" href="./bits/">
+    <a class="card" data-slug="bits" href="./bits/">
       <div class="thumb-wrap">
         <img src="./assets/bits_preview.jpg" alt="Пять бит" loading="eager" />
+        <span class="played-pill" aria-hidden="true">✓ СЫГРАНО</span>
       </div>
       <div class="card-body">
         <div class="meta-row">
@@ -300,9 +412,10 @@
       </div>
     </a>
 
-    <a class="card" href="./cellular/">
+    <a class="card" data-slug="cellular" href="./cellular/">
       <div class="thumb-wrap">
         <img src="./assets/cellular_preview.jpg" alt="Звонок в дороге" loading="eager" />
+        <span class="played-pill" aria-hidden="true">✓ СЫГРАНО</span>
       </div>
       <div class="card-body">
         <div class="meta-row">
@@ -315,9 +428,10 @@
       </div>
     </a>
 
-    <a class="card" href="./kvn-49/">
+    <a class="card" data-slug="kvn-49" href="./kvn-49/">
       <div class="thumb-wrap">
         <img src="./assets/kvn-49_preview.jpg" alt="Зачем телевизору вода?" loading="eager" />
+        <span class="played-pill" aria-hidden="true">✓ СЫГРАНО</span>
       </div>
       <div class="card-body">
         <div class="meta-row">
@@ -330,9 +444,10 @@
       </div>
     </a>
 
-    <a class="card" href="./nimatron/">
+    <a class="card" data-slug="nimatron" href="./nimatron/">
       <div class="thumb-wrap">
         <img src="./assets/nimatron_preview.jpg" alt="Десять огней" loading="eager" />
+        <span class="played-pill" aria-hidden="true">✓ СЫГРАНО</span>
       </div>
       <div class="card-body">
         <div class="meta-row">
@@ -346,16 +461,78 @@
     </a>
   </main>
 
+  <section class="growth-banner" id="ut-growth-tg">
+    <h3>Новые игры выходят вместе с выпусками</h3>
+    <p>Подпишись на «УЖЕ ТОГДА», чтобы первым пробовать новые тренажёры, архивные схемы и спорить о рекордах в комментариях.</p>
+    <div class="growth-actions">
+      <a class="gbtn gbtn-gold" id="ut-sub-tg" href="https://t.me/uzhe_togda" target="_blank" rel="noopener">📢 Подписаться на @uzhe_togda</a>
+      <button class="gbtn gbtn-ghost" id="ut-share-btn" type="button">🔥 Бросить вызов другу</button>
+    </div>
+  </section>
+
+  <section class="growth-banner" id="ut-growth-vk" style="display:none;">
+    <h3>Новые игры выходят вместе с выпусками</h3>
+    <p>Заглядывай в сообщество «УЖЕ ТОГДА» ВКонтакте — там свежие ролики, архивные фото и обсуждение рекордов.</p>
+    <div class="growth-actions">
+      <a class="gbtn gbtn-gold" href="https://vk.ru/uzhe_togda" target="_blank" rel="noopener">Перейти в сообщество «УЖЕ ТОГДА»</a>
+    </div>
+  </section>
+
   <footer>
-    <div class="links">
-      <a class="primary" href="https://t.me/uzhe_togda" target="_blank" rel="noopener">Telegram @uzhe_togda</a>
-      <a href="https://www.youtube.com/@uzhe_togda" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://vk.ru/uzhe_togda" target="_blank" rel="noopener">VK</a>
-      <a href="https://rutube.ru/channel/84058529/" target="_blank" rel="noopener">RUTUBE</a>
+    <div class="links" id="ut-footer-links">
+      <a class="primary" data-env="tg" href="https://t.me/uzhe_togda" target="_blank" rel="noopener">Telegram @uzhe_togda</a>
+      <a data-env="all" href="https://www.youtube.com/@uzhe_togda" target="_blank" rel="noopener">YouTube</a>
+      <a data-env="all" href="https://vk.ru/uzhe_togda" target="_blank" rel="noopener">VK</a>
+      <a data-env="all" href="https://rutube.ru/channel/84058529/" target="_blank" rel="noopener">RUTUBE</a>
     </div>
     <div class="copy">УЖЕ ТОГДА · Интерактивные реконструкции · Новые игры добавляются с выходами выпусков</div>
   </footer>
 </div>
 <div class="bottom-stripe"></div>
+<script>
+(function(){
+  var total = 6;
+  var isVk = /[?&]vk_app_id=/.test(window.location.search) || sessionStorage.getItem('ut_env') === 'vk';
+  var tg = window.Telegram && window.Telegram.WebApp;
+  // 1. Collector progress from localStorage
+  try {
+    var played = JSON.parse(localStorage.getItem('ut_played_v1') || '[]');
+    var valid = 0;
+    document.querySelectorAll('.card[data-slug]').forEach(function(el){
+      var slug = el.getAttribute('data-slug');
+      if (isVk) el.setAttribute('href', './' + slug + '/?vk_app_id=1');
+      if (played.indexOf(slug) !== -1) { el.classList.add('is-played'); valid++; }
+    });
+    var lbl = document.getElementById('ut-prog-label');
+    var fill = document.getElementById('ut-prog-fill');
+    if (lbl) lbl.textContent = valid === total ? ('Все ' + total + ' из ' + total + ' собраны!') : ('Сыграно ' + valid + ' из ' + total);
+    if (fill) fill.style.width = Math.round((valid / Math.max(1, total)) * 100) + '%';
+  } catch (e) {}
+  // 2. VK Mini App compliance mode (hide external Telegram promo inside VK)
+  if (isVk) {
+    var tgBox = document.getElementById('ut-growth-tg');
+    var vkBox = document.getElementById('ut-growth-vk');
+    if (tgBox) tgBox.style.display = 'none';
+    if (vkBox) vkBox.style.display = 'block';
+    document.querySelectorAll('[data-env="tg"]').forEach(function(el){ el.style.display = 'none'; });
+  }
+  // 3. Native Telegram links & Share challenge
+  var subBtn = document.getElementById('ut-sub-tg');
+  if (subBtn && tg && tg.openTelegramLink) {
+    subBtn.addEventListener('click', function(ev){ ev.preventDefault(); tg.openTelegramLink('https://t.me/uzhe_togda'); });
+  }
+  var shareBtn = document.getElementById('ut-share-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function(){
+      var shareText = 'Сможешь посадить «Буран» при боковом ветре или провести «Луноход-1» с задержкой 2,6 с? 6 мини-игр от «УЖЕ ТОГДА» прямо в Telegram:';
+      var shareUrl = 'https://t.me/uzhe_togda_post_bot/play';
+      var tgShare = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(shareText);
+      if (tg && tg.openTelegramLink) { tg.openTelegramLink(tgShare); }
+      else if (navigator.share) { navigator.share({ title: 'УЖЕ ТОГДА · Игровой архив', text: shareText, url: shareUrl }).catch(function(){}); }
+      else { window.open(tgShare, '_blank', 'noopener'); }
+    });
+  }
+})();
+</script>
 </body>
 </html>

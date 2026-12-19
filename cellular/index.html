@@ -164,10 +164,25 @@ h3{margin:0}
 </div>
 
 </main>
-<!-- УЖЕ ТОГДА · Telegram & Hub Mini App Adapter -->
+<!-- УЖЕ ТОГДА · Telegram, VK & Hub Mini App Adapter -->
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 (function(){
+  var isVk = /[?&]vk_app_id=/.test(window.location.search) || sessionStorage.getItem('ut_env') === 'vk';
+  if (isVk) {
+    try { sessionStorage.setItem('ut_env', 'vk'); } catch (e) {}
+    try { window.parent.postMessage({ handler: 'VKWebAppInit', params: {} }, '*'); } catch (e) {}
+  }
+  // Track played games locally for the Hub collector progress bar (0 backend, 0 PII)
+  try {
+    var parts = window.location.pathname.replace(/\/+$/, '').split('/');
+    var slug = parts[parts.length - 1];
+    if (slug && slug !== 'index.html' && slug !== 'uzhe-togda-games') {
+      var list = JSON.parse(localStorage.getItem('ut_played_v1') || '[]');
+      if (list.indexOf(slug) === -1) { list.push(slug); localStorage.setItem('ut_played_v1', JSON.stringify(list)); }
+    }
+  } catch (e) {}
+  var backHref = isVk ? '../?catalog=1&vk_app_id=1' : '../?catalog=1';
   try {
     var tg = window.Telegram && window.Telegram.WebApp;
     if (tg && tg.initData !== undefined) {
@@ -178,7 +193,7 @@ h3{margin:0}
       if (tg.setBackgroundColor) tg.setBackgroundColor('#10100D');
       if (tg.BackButton) {
         tg.BackButton.show();
-        tg.BackButton.onClick(function(){ window.location.replace('../?catalog=1'); });
+        tg.BackButton.onClick(function(){ window.location.replace(backHref); });
       }
     }
   } catch (e) {}
@@ -187,7 +202,7 @@ h3{margin:0}
     var inTg = !!(app && app.initData && app.BackButton && app.BackButton.isVisible);
     if (!inTg) {
       var a = document.createElement('a');
-      a.href = '../?catalog=1';
+      a.href = backHref;
       a.textContent = '← Все игры';
       a.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99999;padding:6px 11px;border-radius:999px;background:rgba(16,16,13,0.78);border:1px solid rgba(247,187,37,0.45);color:#FEF0D4;font:700 12px/1 Arial,sans-serif;text-decoration:none;backdrop-filter:blur(6px);opacity:0.82;';
       a.id = 'ut-catalog';
