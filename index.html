@@ -6,12 +6,12 @@
 <title>УЖЕ ТОГДА · Мини-игры к выпускам</title>
 <meta name="description" content="Интерактивные мини-игры по мотивам выпусков «УЖЕ ТОГДА»: посади «Буран», проведи «Луноход-1», пройди угадайку и полопай пупырку." />
 <meta property="og:title" content="УЖЕ ТОГДА · Мини-игры" />
-<meta property="og:description" content="7 мини-игр по выпускам «УЖЕ ТОГДА»: посади «Буран», проведи «Луноход-1» и пройди угадайку прямо в Telegram и VK." />
+<meta property="og:description" content="9 мини-игр по выпускам «УЖЕ ТОГДА»: посади «Буран», проведи «Луноход-1» и пройди угадайку прямо в Telegram и VK." />
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 // Instant deep-link routing for Telegram startapp (?tgWebAppStartParam=buran) or ?game=buran
 (function(){
-  var ROUTES = {"buran":"./buran/","lunokhod":"./lunokhod/","pop-quiz":"./pop-quiz/","bits":"./bits/","cellular":"./cellular/","kvn-49":"./kvn-49/","nimatron":"./nimatron/"};
+  var ROUTES = {"buran":"./buran/","lunokhod":"./lunokhod/","soda":"./soda/","pop-quiz":"./pop-quiz/","luna-radio":"./luna-radio/","bits":"./bits/","cellular":"./cellular/","kvn-49":"./kvn-49/","nimatron":"./nimatron/"};
   try {
     var tg = window.Telegram && window.Telegram.WebApp;
     var p = new URLSearchParams(window.location.search);
@@ -356,7 +356,7 @@
     <div class="progress-box" id="ut-progress">
       <div class="progress-head">
         <span>КОЛЛЕКЦИЯ ВЫПУСКОВ</span>
-        <span id="ut-prog-label">0 из 7</span>
+        <span id="ut-prog-label">0 из 9</span>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="ut-prog-fill"></div></div>
     </div>
@@ -396,6 +396,22 @@
       </div>
     </a>
 
+    <a class="card" data-slug="soda" href="./soda/">
+      <div class="thumb-wrap">
+        <img src="./assets/soda_preview.jpg" alt="Газировка за три копейки" loading="eager" />
+        <span class="played-pill" aria-hidden="true">✓ СЫГРАНО</span>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="year-tag">1986</span>
+          <span class="ep-tag">ВЫПУСК 36</span>
+        </div>
+        <h2>Газировка за три копейки</h2>
+        <p>Собери три заказа и загляни внутрь автомата, пока он наливает газировку.</p>
+        <div class="cta-btn">ИГРАТЬ <span class="arrow">→</span></div>
+      </div>
+    </a>
+
     <a class="card" data-slug="pop-quiz" href="./pop-quiz/">
       <div class="thumb-wrap">
         <img src="./assets/pop-quiz_preview.jpg" alt="Три изобретения" loading="eager" />
@@ -408,6 +424,22 @@
         </div>
         <h2>Три изобретения</h2>
         <p>Угадай, к чему привели три опыта. В финале можно полопать пупырку.</p>
+        <div class="cta-btn">ИГРАТЬ <span class="arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card" data-slug="luna-radio" href="./luna-radio/">
+      <div class="thumb-wrap">
+        <img src="./assets/luna-radio_preview.jpg" alt="Поймай Луну" loading="eager" />
+        <span class="played-pill" aria-hidden="true">✓ СЫГРАНО</span>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="year-tag">1959</span>
+          <span class="ep-tag">ВЫПУСК 25</span>
+        </div>
+        <h2>Поймай Луну</h2>
+        <p>Настрой приёмник и поймай снимок «Луны-3». Сравни его с Луной полвека спустя.</p>
         <div class="cta-btn">ИГРАТЬ <span class="arrow">→</span></div>
       </div>
     </a>
@@ -507,7 +539,7 @@
 <div class="bottom-stripe"></div>
 <script>
 (function(){
-  var total = 7;
+  var total = 9;
   var isVk = /[?&]vk_app_id=/.test(window.location.search) || sessionStorage.getItem('ut_env') === 'vk';
   var tg = window.Telegram && window.Telegram.WebApp;
   // 1. Collector progress from localStorage
